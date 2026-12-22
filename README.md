@@ -1,60 +1,56 @@
-# 🧩 Pokédex App - React + Vite
+# 🔴 PokeManu · Pokédex con React + Vite
 
-Una Pokédex web desarrollada con React y Vite. Permite explorar información de los primeros 1025 Pokémon utilizando la [PokeAPI](https://pokeapi.co/), mostrando sus imágenes, nombres y datos básicos en una interfaz moderna y responsiva.
+Pokédex web con los **1025 Pokémon** y **más de 300 formas especiales** (megaevoluciones, Gigamax, formas regionales…), con datos en tiempo real de la [PokeAPI](https://pokeapi.co/).
+
+🌐 **Demo:** https://pokemanu.netlify.app
 
 ## 🚀 Funcionalidades
 
-- ⚡ Carga de los primeros 1025 Pokémon desde la PokeAPI.
-- 🔍 Búsqueda de Pokémon por rango de ID.
-- 🎴 Visualización de tarjetas con imagen, nombre y detalles clave.
-- 🌈 Interfaz responsiva y con estilo tipo Pokédex.
-- 🎨 Animaciones y efectos visuales al pasar el cursor.
-- 🖼️ Imagen de fondo personalizada para toda la aplicación.
+### 📕 Pokédex
+- Buscador por nombre o número (`pikachu`, `25`, `#6`).
+- Filtros por **tipo**, **generación** (Kanto → Paldea) y **formas** (megas, Gigamax, regionales…).
+- Orden por número o por nombre y scroll infinito.
+- Botón **🎲 Sorpréndeme** para abrir un Pokémon al azar.
 
-## 🧱 Tecnologías utilizadas
+### 📄 Ficha de cada Pokémon
+- Ilustración oficial, versión **variocolor (shiny)** y **grito**.
+- Descripción, categoría y habilidades **en español**.
+- Estadísticas base, **debilidades, resistencias e inmunidades**.
+- Cadena de **evoluciones** y **formas**, con navegación entre ellas.
+- Anterior / siguiente con botones o flechas del teclado.
 
-- [React](https://reactjs.org/)
-- [Vite](https://vitejs.dev/)
-- [PokeAPI](https://pokeapi.co/)
-- CSS puro y personalizado (sin frameworks de UI)
+### ⚔️ Mi equipo
+- Equipo de hasta 6 Pokémon guardado en el navegador (`localStorage`).
+- Análisis del equipo: tipos, media de estadísticas, puntos débiles comunes y tipos bien cubiertos.
+- Equipo aleatorio.
+
+### ❓ ¿Quién es ese Pokémon?
+- Minijuego de adivinar la silueta con 4 opciones (también con teclas 1–4).
+- Racha, récord guardado y filtro por generación.
+
+## 🧱 Tecnologías
+- React 19 + Vite
+- PokeAPI (con caché de peticiones en memoria)
+- CSS propio, responsive y accesible (sin frameworks de UI)
 
 ## 📦 Instalación
 
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/tu-usuario/pokedex-app.git
-   cd pokedex-app
-   ```
-
-2. Instala las dependencias:
-   ```bash
-   npm install
-   ```
-
-3. Inicia el servidor local:
-   ```bash
-   npm run dev
-   ```
-
-4. Abre tu navegador en `http://localhost:5173`
-
-## 🧪 Scripts disponibles
-
 ```bash
-npm run dev       # Inicia el entorno de desarrollo
-npm run build     # Genera el build para producción
-npm run preview   # Previsualiza el build
+git clone https://github.com/manummg10/Api_Pokemon.git
+cd Api_Pokemon
+npm install
+npm run dev
 ```
 
-## 📌 Notas
+## 🧪 Scripts
 
-- El límite actual de Pokémon cargados es **1025** por rendimiento.
-- Puedes modificar el rango en el componente `PokemonList.jsx`.
-
-## 📄 Licencia
-
-Este proyecto está bajo la licencia MIT.
+```bash
+npm run dev       # Entorno de desarrollo
+npm run build     # Build de producción (carpeta dist)
+npm run preview   # Previsualiza el build
+npm run lint      # ESLint
+```
 
 ---
 
-¡Atrápalos todos! 🔴🟡⚪
+Pokémon y sus nombres son marcas registradas de Nintendo, Game Freak y The Pokémon Company. Proyecto personal sin ánimo de lucro.

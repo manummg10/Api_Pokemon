@@ -1,0 +1,188 @@
+.juego {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.marcador {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.marcador > div {
+  display: grid;
+  justify-items: center;
+  padding: 0.8rem;
+  border-radius: var(--radio);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+}
+
+.marcador span {
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+}
+
+.marcador strong {
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.escenario {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 380px;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--borde);
+  background: radial-gradient(circle at 50% 50%, #3d7dca 0%, #1f3f7a 45%, #121a33 100%);
+  transition: background 0.4s;
+}
+
+.escenario-bien {
+  background: radial-gradient(circle at 50% 50%, #4fd27f 0%, #1e7a45 45%, #0f2a1c 100%);
+}
+
+.escenario-mal {
+  background: radial-gradient(circle at 50% 50%, #ff6b5a 0%, #9c2a1f 45%, #2a0f0c 100%);
+}
+
+.escenario-rayos {
+  position: absolute;
+  inset: -50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.07) 0deg 10deg, transparent 10deg 20deg);
+  animation: girar 40s linear infinite;
+}
+
+.escenario-cargando {
+  position: absolute;
+}
+
+.silueta {
+  position: relative;
+  width: min(300px, 70vw);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: brightness(0) drop-shadow(0 0 18px rgba(255, 255, 255, 0.25));
+  transition: filter 0.6s ease, transform 0.6s ease, opacity 0.2s;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.silueta.revelada {
+  filter: brightness(1) drop-shadow(0 16px 20px rgba(0, 0, 0, 0.45));
+  transform: scale(1.06);
+}
+
+.escenario-mensaje {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 1.1rem;
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  animation: aparecer-mensaje 0.3s ease;
+}
+
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 16px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: left;
+  background: var(--superficie-solida);
+  border: 2px solid var(--borde);
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.opcion:hover:not(:disabled) {
+  border-color: var(--amarillo);
+  transform: translateY(-2px);
+}
+
+.opcion:disabled {
+  cursor: default;
+}
+
+.opcion kbd {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  background: var(--superficie-2);
+}
+
+.opcion-correcta,
+.opcion-correcta:disabled {
+  border-color: #4fd27f;
+  background: rgba(79, 210, 127, 0.18);
+}
+
+.opcion-incorrecta,
+.opcion-incorrecta:disabled {
+  border-color: #ff6b5a;
+  background: rgba(255, 107, 90, 0.18);
+}
+
+.juego-siguiente {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+@keyframes aparecer-mensaje {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+}
+
+@media (max-width: 700px) {
+  .escenario {
+    min-height: 300px;
+  }
+
+  .opciones {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .opcion {
+    padding: 0.8rem 1rem;
+  }
+
+  .marcador strong {
+    font-size: 1.25rem;
+  }
+
+  .escenario-mensaje {
+    font-size: 0.95rem;
+  }
+}

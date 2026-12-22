@@ -1,45 +1,95 @@
-/* -----------------------
-   RESET Y NORMALIZACIÓN
------------------------- */
+:root {
+  --fondo: #12141d;
+  --superficie: rgba(30, 33, 48, 0.82);
+  --superficie-solida: #1e2130;
+  --superficie-2: #272b3d;
+  --borde: rgba(255, 255, 255, 0.09);
+  --texto: #eef0f7;
+  --texto-suave: #a3a9c2;
+  --amarillo: #ffcb05;
+  --amarillo-oscuro: #e6b400;
+  --azul: #3d7dca;
+  --radio: 18px;
+  color-scheme: dark;
+}
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
-  height: 100%;
-  font-family: 'Pokemon', 'Segoe UI', sans-serif;
-  line-height: 1.5;
-  background-color: #d3eaff;
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
-ul, ol {
+body {
+  min-height: 100vh;
+  font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background:
+    linear-gradient(180deg, rgba(18, 20, 29, 0.55) 0%, rgba(18, 20, 29, 0.93) 340px, var(--fondo) 720px),
+    url('/wp6376299.jpg') center top / cover no-repeat fixed,
+    var(--fondo);
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+ul,
+ol {
   list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 img {
   max-width: 100%;
   display: block;
-  height: auto;
 }
 
-button, input, select, textarea {
-  font-family: inherit;
-  font-size: inherit;
-  border: none;
-  outline: none;
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
 }
 
-/* Mejora accesibilidad en botones y enlaces */
 button {
   cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:disabled {
+  cursor: default;
 }
 
 a {
-  text-decoration: none;
-  color: inherit;
+  color: var(--amarillo);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
